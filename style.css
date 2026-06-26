@@ -1,0 +1,60 @@
+/* Configurações Gerais do Site */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin: 40px 0;
+}
+
+header h1 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+}
+
+/* Container que segura todos os cartões */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+}
+
+/* --- ESTRUTURA DO FLASHCARD --- */
+
+/* O "esqueleto" do cartão que cria o efeito de perspectiva 3D */
+.cartao {
+    background-color: transparent;
+    width: 300px;
+    height: 200px;
+    perspective: 1000px; /* Necessário para o efeito 3D */
+    cursor: pointer;
+}
+
+/* A caixa interna que vai girar de verdade */
+.cartao__conteudo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+/* Quando passamos o mouse (hover), o cartão gira 180 graus */
+.cartao:hover .cartao__conteudo {
+    transform: rotateY(180deg);
+}
+
+/* Estilo comum para as duas faces (
